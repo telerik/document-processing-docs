@@ -49,7 +49,7 @@ Use this workflow for every project that references Telerik Document Processing 
   1. Alternatively, copy `telerik-license.txt` to the project root when you want the license key to apply only to a single project.
 2. Add the [Telerik.Licensing](https://www.nuget.org/packages/Telerik.Licensing) NuGet package to the same application project that builds or runs Telerik Document Processing. 
 
-    Install the package via the `NuGet Package Manager`. An alternative option is to open the application project file, such as `.csproj`. Add the `PackageReference` to an existing `ItemGroup` inside the `Project` element. If no `ItemGroup` exists, add the following group inside `Project`:
+    Install the package via the **NuGet Package Manager**. An alternative option is to open the application project file, such as `.csproj`. Add the `PackageReference` to an existing `ItemGroup` inside the `Project` element. If no `ItemGroup` exists, add the following group inside `Project`:
 
     ```xml
     <ItemGroup>
