@@ -37,9 +37,9 @@ All of the listed methods return one or more instances of the `SearchResult` cla
 
 | Member | Description |
 |---|---|
-| `TextRange` | An object describing the start and end positions of the match. Exposes `StartPosition` (start index and location) and `EndPosition` (end index and location). |
+| `Range` | An object describing the start and end positions of the match. Exposes `StartPosition` (start index and location) and `EndPosition` (end index and location). |
 | `Result` | A string value representing the match. |
-| `GetWordBoundingRect()` | Gets the rectangle of the current match. |
+| `GetWordBoundingRect()` | Gets the rectangle of the word at the start of the match, not the entire phrase. |
 | `GetResultPage()` | Gets the page where the current result is. |
 
 **Searching in a Document**
@@ -58,13 +58,28 @@ The `TextSearchOptions` class exposes the following properties for setting the s
 
 ### Regular Expression and Multi-Word Search
 
-To search for patterns or multi-word phrases, set `UseRegularExpression = true` on `TextSearchOptions`. When using regular expressions, keep `WholeWordsOnly = false` so that internal delimiter wrappers do not conflict with your pattern.
+To find a literal phrase, pass the text, including its spaces, to `FindAll()`. A regular expression is not required. `TextSearchOptions.Default` uses case-insensitive literal matching and allows partial-word matches.
 
-During text extraction:
-* Words on the same line are separated by a single space (`" "`).
-* Line breaks within the page are normalized to a single space (`" "`) using `TextSearchOptions.TextSearchLinesSeparator`.
-* Text search is evaluated per page. Phrases that span page boundaries are not matched.
-* In PDF documents, spaces are determined by glyph positioning (`Delta = 1.15`). If text fragments lack sufficient visual displacement, words may be extracted contiguously.
+The following example searches the `document` imported in the earlier example:
+
+```csharp
+TextSearch phraseSearch = new TextSearch(document);
+foreach (SearchResult match in phraseSearch.FindAll(
+    "contract renewal date", TextSearchOptions.Default))
+{
+    System.Console.WriteLine(match.Result);
+}
+```
+
+If the recognized text on one page contains the phrase once, the example prints it once. If there are no matches, it prints nothing.
+
+To search for patterns, set `UseRegularExpression = true` on `TextSearchOptions`. In the regular expression example, keep `WholeWordsOnly = false`.
+
+Text recognition affects phrase matches:
+
+* Search inserts a space between recognized lines on the same page. A phrase can match across those lines.
+* Search evaluates each page separately. A phrase cannot match across page boundaries.
+* Recognized spaces depend on the PDF text and glyph positions. Text that appears separated visually may be recognized without a space.
 
 **Search with Regular Expressions and Multi-Word Phrases**
 
