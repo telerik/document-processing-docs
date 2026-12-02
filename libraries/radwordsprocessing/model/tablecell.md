@@ -19,23 +19,13 @@ You can use the code snippet from **Example 1** to create a `TableCell` and add 
 
 **Example 1: Create a TableCell associated with the document and add it to an existing table row**
 
-```csharp
-RadFlowDocument radFlowDocument = new RadFlowDocument();
-Table table = radFlowDocument.Sections.AddSection().Blocks.AddTable();
-TableRow row = table.Rows.AddTableRow();
-
-TableCell cell = new TableCell(radFlowDocument);
-row.Cells.Add(cell);
-```
+<snippet id='libraries-flow-model-tablecell-create-cell-with-document'/>
 
 To create a `TableCell` and add it in the document tree at the same time, you can use the `AddTableCell()` method.
 
 **Example 2: Create a TableCell and add it to a TableRow at the same time**
 
-```csharp
-TableRow row = table.Rows.AddTableRow();
-TableCell cell = row.Cells.AddTableCell();
-```
+<snippet id='libraries-flow-model-tablecell-add-cell-to-row'/>
 
 
 ## Modifying a TableCell
@@ -80,14 +70,7 @@ The `TableCell` element exposes several properties that allow you to customize i
 
 * `GridRowIndex`: Represents the row index of the cell in the table grid.
 
-```csharp
-Border border = new Border(1, BorderStyle.Single, new ThemableColor(Colors.Blue));
-cell.Borders = new Telerik.Windows.Documents.Flow.Model.Styles.TableCellBorders(border, border, border, border);
-cell.Shading.BackgroundColor = new ThemableColor(Colors.Red);
-cell.Padding = new Telerik.Windows.Documents.Primitives.Padding(20,20,20,20);
-cell.VerticalAlignment = VerticalAlignment.Bottom;
-cell.TextDirection = TextDirection.LeftToRightTopToBottom;
-```
+<snippet id='libraries-flow-model-tablecell-set-formatting'/>
 
 ## Operating with a TableCell
 
@@ -97,9 +80,7 @@ cell.TextDirection = TextDirection.LeftToRightTopToBottom;
 
 **Example 3: Add a paragraph block to a table cell**
 
-```csharp
-Paragraph paragraph = cell.Blocks.AddParagraph();
-```
+<snippet id='libraries-flow-model-tablecell-add-paragraph'/>
 
 Through the `BlockCollection` property of the `TableCell` element, you can add a `Table` or any other [BlockBase](https://docs.telerik.com/devtools/document-processing/api/Telerik.Windows.Documents.Flow.Model.BlockBase.html) element.
 

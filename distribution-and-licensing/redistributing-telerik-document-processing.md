@@ -39,38 +39,21 @@ For the purpose of this example, the source distribution ZIP file is extracted i
 
 **Original `IsValid()` implementation before enabling passphrase validation**
 
-```csharp
-	public static bool IsValid()
-    {
-        // Uncomment the following line
-        // return ValidatePassPhrase();
-        return true;
-    }
-```
+<snippet id='distribution-and-licensing-redistributing-telerik-document-processing-validity-default'/>
 
 **Updated `IsValid()` implementation with passphrase validation enabled**
 
-```csharp
-	public static bool IsValid()
-    {
-        // Uncomment the following line
-        return ValidatePassPhrase();
-    }
-```
+<snippet id='distribution-and-licensing-redistributing-telerik-document-processing-validity-passphrase'/>
 
 3\. Change the `ApplicationName` constant to match the name of your application:
 
 **Original `ApplicationName` constant value**
 
-```csharp
-	internal const string ApplicationName = "MyApp";
-```
+<snippet id='distribution-and-licensing-redistributing-telerik-document-processing-application-name-default'/>
 
 **Updated `ApplicationName` constant with your application name**
 
-```csharp
-	internal const string ApplicationName = "Sample Application Name v2.0 (tm)";
-```
+<snippet id='distribution-and-licensing-redistributing-telerik-document-processing-application-name-custom'/>
 
 
 4\. Save `AssemblyProtection.cs` and rebuild.           

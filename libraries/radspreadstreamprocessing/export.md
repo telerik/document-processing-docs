@@ -67,32 +67,7 @@ The delimiter is applied to the separators between the values of each row, inclu
 
 **Example 2: Export a CSV document that uses a semicolon as a delimiter**
 
-```csharp
-SpreadCsvExportSettings settings = new SpreadCsvExportSettings
-{
-    Delimiter = ';'
-};
-
-using (Stream stream = File.Open("output.csv", FileMode.Create, FileAccess.ReadWrite))
-using (IWorkbookExporter workbook = SpreadExporter.CreateCsvExporter(stream, settings))
-{
-    using (IWorksheetExporter worksheet = workbook.CreateWorksheetExporter("Sheet1"))
-    {
-        using (IRowExporter row = worksheet.CreateRowExporter())
-        {
-            using (ICellExporter cell = row.CreateCellExporter())
-            {
-                cell.SetValue("Name");
-            }
-
-            using (ICellExporter cell = row.CreateCellExporter())
-            {
-                cell.SetValue("Price; USD");
-            }
-        }
-    }
-}
-```
+<snippet id='libraries-spreadstreamprocessing-export-export-csv-with-semicolon'/>
 
 The previous code produces the line `Name;"Price; USD"`.
 

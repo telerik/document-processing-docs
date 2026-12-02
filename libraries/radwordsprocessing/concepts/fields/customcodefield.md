@@ -43,9 +43,7 @@ The following are some commonly used fields. The complete list of field codes an
 
 **Example 1: Insert PAGE field**
 
-```C#
-	editor.InsertField("PAGE  \\* ROMAN", "«VII»");
-```
+<snippet id='libraries-flow-concepts-fields-customcodefield-roman-page-number'/>
 
 
 The `\\* ROMAN` is a general formatting switch that formats a numeric result using uppercase Roman numerals.
@@ -56,12 +54,7 @@ The `\\* ROMAN` is a general formatting switch that formats a numeric result usi
 
 **Example 2: Insert NUMPAGES field**
 
-```C#
-	editor.InsertText("Page ");
-	editor.InsertField("PAGE", "3");
-	editor.InsertText(" of ");
-	editor.InsertField("NUMPAGES", "5");
-```
+<snippet id='libraries-flow-concepts-fields-customcodefield-page-number-of-pages'/>
 
 
 ### Inserting AUTHOR Field
@@ -70,9 +63,7 @@ The `\\* ROMAN` is a general formatting switch that formats a numeric result usi
 
 **Example 3: Insert AUTHOR field**
 
-```C#
-	editor.InsertField("AUTHOR  \\* Upper", "«JOHN DOE»");
-```
+<snippet id='libraries-flow-concepts-fields-customcodefield-uppercase-author'/>
 
 
 The `\\* Upper` switch converts all letters in the result to uppercase.
@@ -83,10 +74,7 @@ The `\\* Upper` switch converts all letters in the result to uppercase.
 
 **Example 4: Insert Table of Contents field**
 
-```C#
-	FieldInfo tocField = editor.InsertField("TOC \\o \"1-3\" \\h \\z \\u", "«result»");
-	tocField.IsDirty = true;
-```
+<snippet id='libraries-flow-concepts-fields-customcodefield-table-of-contents'/>
 
 
 The following table describes the available switches for this field:

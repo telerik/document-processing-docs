@@ -40,9 +40,7 @@ You can insert a `Time` field through the [RadFlowDocumentEditor]({%slug radword
 
 **Example 1: Insert a TIME field with an hours-minutes-seconds picture switch**
 
-```C#  
-	editor.InsertField("TIME \\@ \"h:mm:ss am/pm\"", "«to be updated»");
-```
+<snippet id='libraries-flow-concepts-fields-time-field-insert-time-field'/>
 
 After updating the field, the result is "_5:28:34 PM_" (check [Updating Fields](https://docs.telerik.com/devtools/document-processing/libraries/radwordsprocessing/concepts/fields/fields#updating-fields)).
 

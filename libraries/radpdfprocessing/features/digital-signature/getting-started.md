@@ -99,15 +99,7 @@ Use an existing `Signature` instance named `signature`. See [the signing workflo
 
 #### __Example 1: Configure a B-T Profile__
 
-```csharp
-using System;
-using Telerik.Documents.Fixed.Model.DigitalSignatures;
-
-signature.Settings.SignatureProfile = SignatureProfile.PAdESBaselineT;
-signature.Settings.TimeStampServer = new TimeStampServer(
-    "https://tsa.example.com",
-    TimeSpan.FromSeconds(10));
-```
+<snippet id='libraries-pdf-features-digital-signature-getting-started-configure-pades-baseline-t'/>
 
 Replace the URL with your timestamp server endpoint. See [timestamp server configuration]({%slug pdf-sign-timestamp-server%}) for credentials and timeout options.
 

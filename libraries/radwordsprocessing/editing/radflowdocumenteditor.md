@@ -103,9 +103,7 @@ You can insert [Section]({%slug radwordsprocessing-model-section%}) elements wit
 
 Hyperlinks in the `RadFlowDocument` model are [field elements described in the Fields article]({%slug radwordsprocessing-concepts-fields%}), which means they have code and result parts separated by [FieldCharacter]({%slug radwordsprocessing-model-fieldcharacter%}) inlines. The `RadFlowDocumentEditor.InsertHyperlink()` method simplifies inserting hyperlinks:
 
-```csharp
-public Hyperlink InsertHyperlink(string text, string uri, bool isAnchor, string toolTip)
-```
+<snippet id='libraries-flow-editing-radflowdocumenteditor-insert-hyperlink-signature'/>
 
 It automatically applies the "Hyperlink" built-in style to the inserted hyperlink if there is no explicitly set style in the `CharacterFormatting` options of the editor.
 
@@ -120,9 +118,7 @@ It automatically applies the "Hyperlink" built-in style to the inserted hyperlin
 
 You can insert fields with the `InsertField()` method, which accepts code and result fragments:
 
-```csharp
-public Field InsertField(string code, string result)
-```
+<snippet id='libraries-flow-editing-radflowdocumenteditor-insert-field-signature'/>
 
 **Example 8** shows how to add page numbering in the header of a document:
 

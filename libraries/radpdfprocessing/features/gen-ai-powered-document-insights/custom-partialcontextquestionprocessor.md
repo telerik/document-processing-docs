@@ -15,13 +15,7 @@ You can create a custom `PartialContextQuestionProcessor` configuration by suppl
 
 When you need full control over fragmentation, embedding, similarity ranking, and retrieval, use the constructor that accepts an `IContextRetriever`:
 
-```csharp
-PartialContextQuestionProcessor(
-    IChatClient chatClient,
-    IContextRetriever contextRetriever,
-    IEmbeddingSettings settings,
-    SimpleTextDocument document)
-```
+<snippet id='libraries-pdf-features-gen-ai-powered-document-insights-custom-partialcontextquestionprocessor-constructor'/>
 
 This constructor gives you end-to-end control over how document text is fragmented, embedded, stored, and later selected (ranked) as context for a question, forming your custom `PartialContextQuestionProcessor` pipeline.
 

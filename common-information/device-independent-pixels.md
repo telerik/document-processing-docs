@@ -56,10 +56,7 @@ The following example shows how to obtain row height as DIPs and convert it to p
 
 **Convert row height from DIPs to points**
 
-```csharp
-	var rowHeightInDips = worksheet.Rows[0].GetHeight().Value.Value;
-	var rowHeightInPoints = UnitHelper.DipToPoint(rowHeightInDips);
-```
+<snippet id='common-information-device-independent-pixels-convert-dips-to-points'/>
 
 The `DipToUnit` and `UnitToDip` methods accept not only the units but also the [UnitType](https://www.telerik.com/document-processing-libraries/documentation/api/telerik.documents.media.unittype) as a parameter:
 
@@ -67,8 +64,4 @@ The following example shows how to convert from points to DIPs and set the row h
 
 **Convert points to DIPs and set the row height**
 
-```csharp
-	double dips = UnitHelper.UnitToDip(60, UnitType.Point);
-	RowHeight newRowHeight = new RowHeight(dips, isCustom: true);
-	worksheet.Rows[0].SetHeight(newRowHeight);
-```
+<snippet id='common-information-device-independent-pixels-set-row-height-from-points'/>
