@@ -47,11 +47,17 @@ Use this workflow for every project that references Telerik Document Processing 
   1. For Windows: `%AppData%\Telerik\telerik-license.txt`
   1. For macOS and Linux: `~/.telerik/telerik-license.txt`
   1. Alternatively, copy `telerik-license.txt` to the project root when you want the license key to apply only to a single project.
-2. Add the [Telerik.Licensing](https://www.nuget.org/packages/Telerik.Licensing) NuGet package to the same application project that builds or runs Telerik Document Processing:
+2. Add the [Telerik.Licensing](https://www.nuget.org/packages/Telerik.Licensing) NuGet package to the same application project that builds or runs Telerik Document Processing. 
 
-```xml
-<PackageReference Include="Telerik.Licensing" Version="1.*" />
-```
+    Install the package via the `NuGet Package Manager`. An alternative option is to open the application project file, such as `.csproj`. Add the `PackageReference` to an existing `ItemGroup` inside the `Project` element. If no `ItemGroup` exists, add the following group inside `Project`:
+
+    ```xml
+    <ItemGroup>
+      <PackageReference Include="Telerik.Licensing" Version="1.*" />
+    </ItemGroup>
+    ```
+
+    If your project uses <a href="https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management" target="_blank">central package management</a>, omit `Version` from the project reference and define the package version in the applicable `Directory.Packages.props` file.
 
 >important The `Telerik.Licensing` package verifies the DevSeat association when your class library is built and provisions runtime licenses in the root app. If your setup is **"Root app -> classlib -> Telerik UI"**, add the `Telerik.Licensing` NuGet package reference to the root app manually because the reference is not applied transitively.
 
