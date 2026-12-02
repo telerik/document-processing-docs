@@ -59,12 +59,22 @@ Ensure your license includes the respective product. Without a valid license for
 
 | Mode | Accepted values | Description |
 |------|----------------|-------------|
-| Quiet | `q`, `Q`, `quiet`, `Quiet` | Reduces routine licensing output; high-priority messages remain visible. |
-| Verbose | `v`, `V`, `verbose`, `Verbose` | Shows more licensing details by increasing message importance. |
+| Quiet | `q`, `Q`, `quiet`, `Quiet` | Reduces the importance of low- and normal-priority task messages. It also suppresses informational licensing notices on successful builds. Warnings and errors are still logged; quiet does not suppress them. |
+| Verbose | `v`, `V`, `verbose`, `Verbose` | Raises all task message categories to high importance for the most detailed output. Informational licensing notices are shown. |
 | Diagnostic | `d`, `D`, `diag`, `Diag`, `diagnostic`, `Diagnostic`, `diagnostics`, `Diagnostics` | Promotes all licensing messages to high importance for troubleshooting. |
-| Normal (default) | Unset or any unrecognized value | Uses standard licensing output. |
+| Normal (default) | Unset or any unrecognized value | Uses the task's default message importance levels and shows normal informational licensing notices. The targets set this as the default. |
 
-For maximum logging during troubleshooting:
+The MSBuild console logger uses a separate verbosity setting that controls which messages appear. At MSBuild `quiet` verbosity, the console logger does not show high-importance messages. For details, see the <a href="https://learn.microsoft.com/en-us/visualstudio/msbuild/obtaining-build-logs-with-msbuild#verbosity-settings" target="_blank">MSBuild verbosity settings</a>.
+
+To reduce routine licensing output, add the following property to a `PropertyGroup` in your project file:
+
+```xml
+<PropertyGroup>
+  <TelerikLicensingVerbosity>quiet</TelerikLicensingVerbosity>
+</PropertyGroup>
+```
+
+For detailed licensing diagnostics during troubleshooting:
 
 ```xml
 <PropertyGroup>
