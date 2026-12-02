@@ -24,47 +24,15 @@ To successfully export images other than **Jpeg** and **Jpeg2000** or with `Imag
 
 #### **Example 1: Set the Default Implementation of the ImagePropertiesResolver Class**
 
-```csharp
-
-        Telerik.Documents.ImageUtils.ImagePropertiesResolver defaultImagePropertiesResolver = new Telerik.Documents.ImageUtils.ImagePropertiesResolver();
-        Telerik.Windows.Documents.Extensibility.FixedExtensibilityManager.ImagePropertiesResolver = defaultImagePropertiesResolver;
-```
+<snippet id='troubleshooting-pdfprocessing-set-image-properties-resolver'/>
 
 #### **Example 2: Set the Default Implementation of the JpegImageConverter Class**
     
-```csharp
-
-       Telerik.Windows.Documents.Extensibility.JpegImageConverterBase defaultJpegImageConverter = new Telerik.Documents.ImageUtils.JpegImageConverter();
-       Telerik.Windows.Documents.Extensibility.FixedExtensibilityManager.JpegImageConverter = defaultJpegImageConverter;
-```
+<snippet id='troubleshooting-pdfprocessing-set-jpeg-image-converter'/>
 
 #### **Example 3: Create a Custom Implementation That Inherits the JpegImageConverterBase Abstract Class**
 
-```csharp
-
-        internal class CustomJpegImageConverter : Telerik.Windows.Documents.Extensibility.JpegImageConverterBase
-        {
-            public override bool TryConvertToJpegImageData(byte[] imageData, ImageQuality imageQuality, out byte[] jpegImageData)
-            {
-                IMagickFormatInfo? formatInfo = MagickFormatInfo.Create(imageData);
-                if (formatInfo != null && formatInfo.SupportsReading)
-                {
-                    using (MagickImage magickImage = new MagickImage(imageData))
-                    {
-                        magickImage.Alpha(AlphaOption.Remove);
-                        magickImage.Quality = (int)imageQuality;
-
-                        jpegImageData = magickImage.ToByteArray(MagickFormat.Jpeg);
-                    }
-
-                    return true;
-                }
-
-                jpegImageData = null;
-                return false;
-            }
-        }
-```
+<snippet id='troubleshooting-pdfprocessing-custom-jpeg-image-converter'/>
 
 You can read more about the [requirements]({%slug radpdfprocessing-cross-platform-images%}#requirements) and implementation in the [PdfProcessing Cross-Platform Images]({%slug radpdfprocessing-cross-platform-images%}) article.
 

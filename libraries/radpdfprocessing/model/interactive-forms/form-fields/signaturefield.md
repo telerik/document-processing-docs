@@ -41,19 +41,7 @@ Use case-sensitive `FormField.Name` values. Both list-based methods copy the nam
 
 This example configures the approval signature to lock customer details and leave `ReviewerComment` unaffected:
 
-```csharp
-Telerik.Documents.Fixed.Model.RadFixedDocument document =
-    new Telerik.Documents.Fixed.Model.RadFixedDocument();
-document.Pages.AddPage();
-
-document.AcroForm.FormFields.AddTextBox("CustomerName");
-document.AcroForm.FormFields.AddTextBox("CustomerEmail");
-document.AcroForm.FormFields.AddTextBox("ReviewerComment");
-
-Telerik.Documents.Fixed.Model.InteractiveForms.SignatureField signatureField =
-    document.AcroForm.FormFields.AddSignature("Approval");
-signatureField.LockFields(new[] { "CustomerName", "CustomerEmail" });
-```
+<snippet id='libraries-pdf-model-interactive-forms-form-fields-signaturefield-lock-fields'/>
 
 Alternatively, use `signatureField.LockAllFields()` or `signatureField.LockAllFieldsExcept(new[] { "ReviewerComment" })`. To sign during export, assign a `Signature` and follow the [PDF signing workflow]({%slug radpdfprocessing-features-digital-signature-getting-started%}).
 

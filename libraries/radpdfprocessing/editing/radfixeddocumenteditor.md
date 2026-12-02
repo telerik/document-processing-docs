@@ -247,36 +247,7 @@ Call `AddHeader()` or `AddFooter()` to set the current section's default content
 
 #### __Example 15: Configure Headers and Footers__
 
-```csharp
-using Telerik.Documents.Fixed.Model;
-using Telerik.Documents.Fixed.Model.Editing;
-
-RadFixedDocument document = new RadFixedDocument();
-
-using (RadFixedDocumentEditor editor = new RadFixedDocumentEditor(document))
-{
-    editor.SectionProperties.HeaderTopMargin = 36;
-    editor.SectionProperties.FooterBottomMargin = 36;
-
-    editor.AddHeader().Blocks.AddBlock().InsertText("Default header");
-    editor.AddFooter().Blocks.AddBlock().InsertText("Default footer");
-
-    editor.SectionProperties.DifferentFirstPageHeaderFooter = true;
-    editor.AddFirstPageHeader().Blocks.AddBlock().InsertText("First-page header");
-    editor.AddFirstPageFooter().Blocks.AddBlock().InsertText("First-page footer");
-
-    editor.DifferentOddAndEvenPages = true;
-    editor.AddEvenPageHeader().Blocks.AddBlock().InsertText("Even-page header");
-    editor.AddEvenPageFooter().Blocks.AddBlock().InsertText("Even-page footer");
-
-    const int paragraphCount = 60;
-    for (int paragraphIndex = 0; paragraphIndex < paragraphCount; paragraphIndex++)
-    {
-        editor.InsertParagraph();
-        editor.InsertRun("This paragraph demonstrates repeated headers and footers across generated pages.");
-    }
-}
-```
+<snippet id='libraries-pdf-editing-radfixeddocumenteditor-headers-footers'/>
 
 Each method returns a `HeaderFooter` object and assigns it to the matching `SectionProperties` property. Add `Block` or `Table` elements to the returned object's `Blocks` collection.
 

@@ -61,15 +61,7 @@ The following sections demonstrate how to tag the different elements of a `RadFi
 
 For PDF/UA-1, set `TableHeaderStructureElement.Scope` when the PDF `/Headers` and `/ID` attributes do not identify table relationships. The following example creates a table row and adds a header with column scope:
 
-```csharp
-using Telerik.Documents.Fixed.Model;
-
-RadFixedDocument document = new RadFixedDocument();
-StructureElement table = document.StructureTree.ChildElements.AddStructureElement(StructureTagType.Table);
-StructureElement row = table.ChildElements.AddStructureElement(StructureTagType.TableRow);
-TableHeaderStructureElement header = row.ChildElements.AddTableHeaderStructureElement();
-header.Scope = TableScopeAttribute.Column;
-```
+<snippet id='libraries-pdf-model-tagged-pdf-table-header-column-scope'/>
 
 ### Tagging a List
 

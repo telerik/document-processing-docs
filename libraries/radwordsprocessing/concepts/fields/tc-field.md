@@ -40,15 +40,7 @@ You can insert this field through the [RadFlowDocumentEditor]({%slug radwordspro
 
 **Example 1: Insert a TC field entry for Item1 with type and level switches**
 
-```C#
-    editor.InsertText("Text before ");
-    editor.InsertBreak(BreakType.LineBreak);
-
-    editor.InsertField("TC Item1 \\f a \\l 1");
-
-    editor.InsertBreak(BreakType.LineBreak);
-    editor.InsertText("Text after");
-```
+<snippet id='libraries-flow-concepts-fields-tc-field-insert-tc-field'/>
 
 This type of field does not have a result and does not need to be updated.
 

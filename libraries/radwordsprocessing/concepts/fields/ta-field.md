@@ -42,12 +42,7 @@ You can insert this field through the [RadFlowDocumentEditor]({%slug radwordspro
 
 **Example 1: Insert a TA field entry for Item with the bold page-number switch**
 
-```C#
-    var document = new RadFlowDocument();
-    var editor = new RadFlowDocumentEditor(document);
-
-    editor.InsertField("TA \"Item\" \\b");
-```
+<snippet id='libraries-flow-concepts-fields-ta-field-insert-ta-field'/>
 
 This type of field does not have a result, but when updated, the switches are applied to the text.
 

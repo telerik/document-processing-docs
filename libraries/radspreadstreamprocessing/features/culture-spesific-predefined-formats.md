@@ -72,18 +72,7 @@ The following rules apply to `InvariantNumberFormat`:
 
 **Example 2: Apply an invariant number format to an exported cell**
 
-```csharp
-using (ICellExporter cell = row.CreateCellExporter())
-{
-    SpreadCellFormat format = new SpreadCellFormat
-    {
-        InvariantNumberFormat = "#,##0.00"
-    };
-
-    cell.SetFormat(format);
-    cell.SetValue(1234.5);
-}
-```
+<snippet id='libraries-spreadstreamprocessing-features-culture-specific-predefined-formats-set-invariant-number-format'/>
 
 ## See Also
 

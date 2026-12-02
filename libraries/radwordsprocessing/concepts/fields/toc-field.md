@@ -64,12 +64,7 @@ Insert this field through the [RadFlowDocumentEditor]({%slug radwordsprocessing-
 
 ### **Example 1: Insert a TOC field that builds entries from TC fields with the a identifier**
 
-```C#
-    var document = new RadFlowDocument();
-    var editor = new RadFlowDocumentEditor(document);
-
-    editor.InsertField("TOC \\f a ");
-```
+<snippet id='libraries-flow-concepts-fields-toc-field-insert-toc-field'/>
 
 This creates a list of all TC fields with the 'a' identifier.
 

@@ -62,19 +62,7 @@ Use the following packages and example to convert HTML content to PDF.
 
 **Example 1: Convert an HTML string to a PDF document**
 
-```csharp
-
-	string htmlContent = "<!DOCTYPE html><html><body><p>Hello, world!</p></body></html>";
-	
-    Telerik.Windows.Documents.Flow.FormatProviders.Html.HtmlFormatProvider htmlProvider = new Telerik.Windows.Documents.Flow.FormatProviders.Html.HtmlFormatProvider();
-	// Create a document instance from the content.
-    RadFlowDocument document = htmlProvider.Import(htmlContent, TimeSpan.FromSeconds(10));
-
-    Telerik.Windows.Documents.Flow.FormatProviders.Pdf.PdfFormatProvider pdfProvider = new Telerik.Windows.Documents.Flow.FormatProviders.Pdf.PdfFormatProvider();
-
-	// Export the document. The different overloads enables you to export to a byte[] or to a Stream.
-    byte[] pdfBytes = pdfProvider.Export(document, TimeSpan.FromSeconds(10));
-```
+<snippet id='getting-started-installation-pdf-export-html-to-pdf'/>
 
 ## Convert a Spreadsheet Document to PDF
 

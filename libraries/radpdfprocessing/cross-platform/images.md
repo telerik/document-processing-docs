@@ -108,31 +108,13 @@ Register one `JpxImageDecoder` instance before you import, render, or export PDF
 
 ### __Example 5: Register the JPX decoder__
 
-```csharp
-using Telerik.Documents.Extensibility;
-using Telerik.Documents.JpxDecodeUtils;
-
-if (FixedExtensibilityManager.JpxImageDecoder == null)
-{
-    FixedExtensibilityManager.JpxImageDecoder = new JpxImageDecoder();
-}
-```
+<snippet id='libraries-pdf-cross-platform-images-register-jpx-decoder'/>
 
 The decoder limits estimated peak memory for each image to 256 MB by default. Set `JpxImageDecoder.MaximumDecodedBytes` to a positive value when your application needs a different limit.
 
 #### __Example 6: Configure the JPX decoded-memory limit__
 
-```csharp
-using Telerik.Documents.Extensibility;
-using Telerik.Documents.JpxDecodeUtils;
-
-JpxImageDecoder decoder = new JpxImageDecoder
-{
-    MaximumDecodedBytes = 128L * 1024L * 1024L
-};
-
-FixedExtensibilityManager.JpxImageDecoder = decoder;
-```
+<snippet id='libraries-pdf-cross-platform-images-set-jpx-decoder-memory-limit'/>
 
 You can also create a custom decoder by inheriting `JpxImageDecoderBase` and implementing `TryDecodeJpxImageData()`. Return the decoded samples and image metadata through `JpxImageDecodeResult`.
 
@@ -140,35 +122,7 @@ If JPX processing requires a decoder and none is registered, RadPdfProcessing th
 
 #### __Example 7: Handle a missing decoder during import and export__
 
-```csharp
-using System;
-using System.IO;
-using Telerik.Documents.Fixed.Exceptions;
-using Telerik.Documents.Fixed.FormatProviders.Pdf;
-using Telerik.Documents.Fixed.Model;
-
-PdfFormatProvider provider = new PdfFormatProvider();
-EventHandler<DocumentUnhandledExceptionEventArgs> skipMissingDecoder = (sender, args) =>
-{
-    if (args.Exception is JpxImageDecoderNotConfiguredException)
-    {
-        args.Handled = true;
-    }
-};
-
-provider.ImportSettings.DocumentUnhandledException += skipMissingDecoder;
-provider.ExportSettings.DocumentUnhandledException += skipMissingDecoder;
-
-using (FileStream input = File.OpenRead("input.pdf"))
-{
-    RadFixedDocument document =
-        provider.Import(input, TimeSpan.FromSeconds(10));
-    using (FileStream output = File.Create("output.pdf"))
-    {
-        provider.Export(document, output, TimeSpan.FromSeconds(10));
-    }
-}
-```
+<snippet id='libraries-pdf-cross-platform-images-ignore-unconfigured-jpx-decoder'/>
 
 When the handler marks the exception as handled, import skips the JPX image or export omits it. The remaining document content stays available.
 

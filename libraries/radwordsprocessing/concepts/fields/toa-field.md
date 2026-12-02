@@ -40,12 +40,7 @@ You can insert this field through the [RadFlowDocumentEditor]({%slug radwordspro
 
 **Example 1: Insert a Table of Authorities (TOA) field for category 3 with heading and passim/page-number formatting  switches**
 
-```C#
-    var document = new RadFlowDocument();
-    var editor = new RadFlowDocumentEditor(document);
-
-    editor.InsertField("TOA \\h \\c \"3\" \\p");
-```
+<snippet id='libraries-flow-concepts-fields-toa-field-insert-toa-field'/>
 
 ## See Also
 

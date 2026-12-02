@@ -80,31 +80,7 @@ An *incremental update* adds a new PDF revision without changing earlier signed 
 
 For an imported, signed `signatureField`, check all three results together. Keep the original source stream open during validation.
 
-```csharp
-using System;
-using System.Security.Cryptography.X509Certificates;
-using Telerik.Documents.Fixed.Model.DigitalSignatures;
-
-var validationProperties = new SignatureValidationProperties
-{
-    ChainStatusFlags = (X509ChainStatusFlags)~0
-};
-
-using (X509Chain chain = validationProperties.Chain)
-{
-    chain.ChainPolicy.VerificationFlags = X509VerificationFlags.NoFlag;
-    chain.ChainPolicy.RevocationMode = X509RevocationMode.Online;
-    chain.ChainPolicy.UrlRetrievalTimeout = TimeSpan.FromSeconds(10);
-
-    SignatureValidationResult result = signatureField.Signature.Validate(validationProperties);
-
-    bool signedCurrentSource = !result.IsDocumentModified
-        && result.IsCertificateValid
-        && result.CoversWholeDocument;
-
-    Console.WriteLine("Current PDF passes all three checks: " + signedCurrentSource);
-}
-```
+<snippet id='libraries-pdf-features-digital-signature-signature-validation-whole-document-coverage'/>
 
 The example rejects all reported certificate-chain errors. Online revocation checks can fail without network access. Even when all three checks pass, they do not check modification permissions.
 
@@ -137,19 +113,7 @@ When a signature is imported, `TimeOfSigningOffset` is populated from the PDF da
 
 The following example shows how to obtain the original signing time, including its UTC offset, from an imported signature:
 
-```csharp
-foreach (SignatureField signatureField in document.AcroForm.FormFields.OfType<SignatureField>())
-{
-    SignatureDataProperties properties = signatureField.Signature.Properties;
-
-    TimeSpan? offset = properties.TimeOfSigningOffset;
-    if (offset.HasValue)
-    {
-        DateTimeOffset signedAt = new DateTimeOffset(properties.TimeOfSigning.ToUniversalTime().Add(offset.Value).Ticks, offset.Value);
-        Debug.WriteLine("Signed on: " + signedAt.ToString("yyyy-MM-dd HH:mm:ss zzz"));
-    }
-}
-```
+<snippet id='libraries-pdf-features-digital-signature-signature-validation-signing-time'/>
 
 
 

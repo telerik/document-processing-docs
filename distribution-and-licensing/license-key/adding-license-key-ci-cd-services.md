@@ -140,27 +140,7 @@ To use this approach:
 2. Add the package to the function project.
 3. Call `TelerikLicensing.Register()` in the function body before the Telerik Document Processing code runs.
 
-```csharp
-namespace LicensingInLambda;
- 
-public class Function
-{
-    public string FunctionHandler(string input, ILambdaContext context)
-    {
-        // Lambda function entry point
- 
-        // This requires Telerik.Licensing to be added to the function project
-        TelerikLicensing.Register();
- 
-        // TODO: DPL - generate PDF here
- 
-        var entryAssembly = Assembly.GetEntryAssembly();
-        var name = entryAssembly?.GetName();
- 
-        return $"Entry assembly: {entryAssembly?.GetName()} ... {Class1.DoYourMagic()}";
-    }
-}
-```
+<snippet id='distribution-and-licensing-license-key-adding-license-key-ci-cd-services-lambda'/>
 
 ## Verify the Setup
 

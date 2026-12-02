@@ -59,19 +59,7 @@ The following example writes the update to a separate output PDF:
 
 #### __Example 1: Embed Validation Information__
 
-```csharp
-using System.IO;
-using Telerik.Documents.Fixed.FormatProviders.Pdf.Streaming;
-
-using (FileStream originalStream = File.OpenRead("timestamped.pdf"))
-using (FileStream outputStream = File.OpenWrite("long-term.pdf"))
-{
-    outputStream.SetLength(0);
-    Telerik.Documents.Fixed.FormatProviders.Pdf.Streaming.PdfStreamSigner signer =
-        new PdfStreamSigner(outputStream);
-    signer.EmbedValidationInformation(originalStream);
-}
-```
+<snippet id='libraries-pdf-features-digital-signature-pdfstreamsigner-embed-validation-information'/>
 
 Configure [evidence retrieval settings](#validation-information-settings) before the call if your certificate infrastructure needs private endpoints.
 
@@ -83,23 +71,7 @@ Use your timestamp server endpoint in the following example:
 
 #### __Example 2: Renew a Document Timestamp__
 
-```csharp
-using System;
-using System.IO;
-using Telerik.Documents.Fixed.FormatProviders.Pdf.Streaming;
-using Telerik.Documents.Fixed.Model.DigitalSignatures;
-
-using (FileStream originalStream = File.OpenRead("pades-lta.pdf"))
-using (FileStream outputStream = File.OpenWrite("renewed.pdf"))
-{
-    outputStream.SetLength(0);
-    PdfStreamSigner signer = new PdfStreamSigner(outputStream);
-    Telerik.Documents.Fixed.Model.DigitalSignatures.TimeStampServer timeStampServer =
-        new TimeStampServer("https://tsa.example.com", TimeSpan.FromSeconds(10));
-
-    signer.RenewDocumentTimestamp(originalStream, timeStampServer);
-}
-```
+<snippet id='libraries-pdf-features-digital-signature-pdfstreamsigner-renew-document-timestamp'/>
 
 Schedule renewals according to your retention and cryptographic policy. B-LTA does not guarantee indefinite validity.
 
